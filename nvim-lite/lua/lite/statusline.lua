@@ -5,6 +5,30 @@
 
 local M = {}
 
+-- Running as root (e.g. `sudo nvim`): tint the statusline red and show a ROOT badge.
+local is_root = (vim.uv or vim.loop).getuid() == 0
+local ROOT_BG = "#3b1219"
+local ROOT_BG_ALT = "#561a24"
+local ROOT_BADGE = { fg = "#16161e", bg = "#db4b4b", bold = true }
+
+local function apply_root_tint()
+  if not is_root then
+    return
+  end
+  local alt = { LiteStlBranch = true, LiteStlEnc = true, LiteStlRight = true }
+  local names = vim.fn.getcompletion("LiteStl", "highlight")
+  names[#names + 1] = "StatusLine"
+  names[#names + 1] = "StatusLineNC"
+  for _, name in ipairs(names) do
+    local ok, cur = pcall(vim.api.nvim_get_hl, 0, { name = name, link = false })
+    if ok and cur then
+      cur.bg = alt[name] and ROOT_BG_ALT or ROOT_BG
+      vim.api.nvim_set_hl(0, name, cur)
+    end
+  end
+  vim.api.nvim_set_hl(0, "LiteStlRoot", ROOT_BADGE)
+end
+
 local disabled_ft = {
   minifiles = true,
   netrw = true,
@@ -212,6 +236,7 @@ function M.render()
   end
 
   return table.concat({
+    is_root and "%#LiteStlRoot# ROOT %#LiteStlNormal# " or "",
     get_branch(),
     get_mode(),
     get_diff(),
@@ -228,6 +253,10 @@ function M.setup()
   vim.o.statusline = "%!v:lua.LiteStatusline()"
 
   local group = vim.api.nvim_create_augroup("LiteStatusline", { clear = true })
+  if is_root then
+    apply_root_tint()
+    vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = apply_root_tint })
+  end
   vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "FocusGained", "DirChanged" }, {
     group = group,
     callback = function(args)
