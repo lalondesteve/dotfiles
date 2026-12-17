@@ -38,6 +38,7 @@ alias serve='uv run python -m http.server'
 alias clera='clear'
 alias uvim='uv run nvim'
 alias v='nvim'
+alias vl='NVIM_APPNAME=nvim-lite nvim'
 alias sv='sudo nvim'
 alias u="uv run"
 alias upg="uv lock --upgrade"

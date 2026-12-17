@@ -1,0 +1,8 @@
+{
+  "plugins": {
+    "mini.nvim": {
+      "rev": "f611abdd2ce4fc5851ff971b914848c98054fe46",
+      "src": "https://github.com/nvim-mini/mini.nvim"
+    }
+  }
+}
