@@ -44,12 +44,44 @@ detect_asset() {
     esac
 }
 
+ensure_path() {
+    case ":$PATH:" in
+        *":$BIN_DIR:"*|*":$BIN_DIR/:"*)
+            local resolved
+            resolved="$(command -v nvim 2>/dev/null || true)"
+            if [[ -n "$resolved" && "$resolved" != "$BIN_DIR/nvim" ]]; then
+                echo "Warning: '$resolved' precedes $BIN_DIR/nvim in PATH."
+                echo "Prepend $BIN_DIR to PATH to use the tarball install."
+            fi
+            return 0
+            ;;
+    esac
+
+    local shell_name rc_file
+    shell_name="$(basename "${SHELL:-sh}")"
+    case "$shell_name" in
+        zsh)  rc_file="$HOME/.zshrc" ;;
+        bash) rc_file="$HOME/.bashrc" ;;
+        *)    rc_file="$HOME/.profile" ;;
+    esac
+
+    local line='export PATH="$HOME/.local/bin:$PATH"'
+    if ! grep -qsE '(\$\{?HOME\}?|~)/\.local/bin' "$rc_file" 2>/dev/null && ! grep -qsF "$BIN_DIR" "$rc_file" 2>/dev/null; then
+        printf '\n# Added by update-nvim.sh\n%s\n' "$line" >> "$rc_file"
+        echo "Added $BIN_DIR to $rc_file"
+    fi
+
+    echo "Note: $BIN_DIR is not in your current PATH."
+    echo "Run: export PATH=\"\$HOME/.local/bin:\$PATH\" (or open a new shell)"
+}
+
 ASSET="$(detect_asset)"
 VERSION="$(get_latest_version)"
 CURRENT="$(current_version)"
 
 if [[ "$VERSION" == "$CURRENT" ]]; then
     echo "neovim v$CURRENT is already up to date ($ASSET)"
+    ensure_path
     exit 0
 fi
 
@@ -65,3 +97,4 @@ mkdir -p "$BIN_DIR"
 ln -sf "$INSTALL_DIR/bin/nvim" "$BIN_DIR/nvim"
 
 "$INSTALL_DIR/bin/nvim" --version | head -1
+ensure_path
