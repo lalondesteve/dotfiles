@@ -8,7 +8,6 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("HYPRCURSOR_THEME", "rose-pine-hyprcursor")
 hl.env("HYPRCURSOR_SIZE", "32")
 hl.env("GTK_THEME", "Adwaita:dark")
-hl.env("GTK_QPA_PLATFORMTHEME", "gtk2")
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("udiskie")

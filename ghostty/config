@@ -1,5 +1,5 @@
 #theme
-theme=TokyoNight Night
+theme=TokyoDusk
 
 # Font
 font-family=Monaspace Neon
@@ -21,7 +21,5 @@ mouse-hide-while-typing = true
 # term = xterm-ghostty
 quit-after-last-window-closed = true
 
-shell-integration-features = ssh-terminfo
-shell-integration-features = ssh-env
 macos-option-as-alt = left
 keybind = ctrl+alt+shift+b=text:\x02

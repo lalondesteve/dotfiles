@@ -33,7 +33,7 @@ default-root-container-layout = 'tiles'
 default-root-container-orientation = 'auto'
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 on-focus-changed = [
-  'exec-and-forget /Users/lals-mbp/.local/bin/aerospace-app-mode.sh',
+  'exec-and-forget "$HOME/.local/bin/aerospace-app-mode.sh"',
 ]
 automatically-unhide-macos-hidden-apps = true
 
@@ -184,6 +184,7 @@ alt-shift-ctrl-5 = 'move-node-to-workspace 5'
 alt-shift-ctrl-6 = 'move-node-to-workspace 6'
 alt-shift-ctrl-7 = 'move-node-to-workspace 7'
 alt-shift-ctrl-8 = 'move-node-to-workspace 8'
+alt-shift-ctrl-9 = 'move-node-to-workspace 9'
 alt-shift-ctrl-0 = 'move-node-to-workspace 0'
 alt-shift-ctrl-a = 'move-node-to-workspace A'
 alt-shift-ctrl-s = 'move-node-to-workspace S'

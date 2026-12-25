@@ -1,6 +1,0 @@
-#!/bin/bash
-dir="/etc/systemd/system/getty.target.wants/getty@tty1.service.d" 
-if [ ! -d $dir ]; then
-  sudo mkdir $dir;
-fi
-[[ -d $dir ]] && sudo ln -s $(pwd)/getty/username.conf $dir/username.conf || echo error

@@ -1,12 +1,12 @@
 * {
-    text-color:   #c8d3f5ff;
-    bg-color:     #1d202b55;
-    // bg-color: #00000055;
-    main-color:   #0070ff;
+    text-color:   #c0caf5ff;
+    bg-color:     #1e1c2b55;
+    main-color:   #0080ff;
     border-width: 4px;
-    bg-alt-color: #1d202bff;  
-    alt-color:    #40455255;
+    bg-alt-color: #1e1c2bff;
+    alt-color:    #292e42aa;
     hlt-color:    #ffb723cc;
+    hlt-text:     #1e1c2bff;
     border-radius:8px;
  }
 
@@ -58,13 +58,6 @@ mainbox {
     spacing:          0px;
     margin:           0px;
     background-color: @bg-color;
-}
-
-imagebox {
-    padding:          18px;
-    background-color: transparent;
-    orientation:      vertical;
-    children:         ["listbox","imagebox", "inputbar" ];
 }
 
 listbox {
@@ -153,12 +146,12 @@ element normal.normal {
 
 element selected.normal {
     background-color: @hlt-color;
-    text-color:       @text-color;
+    text-color:       @hlt-text;
 }
 
 element selected.active {
     background-color: @hlt-color;
-    text-color:       @text-color;
+    text-color:       @hlt-text;
 }
 
 
@@ -189,7 +182,7 @@ textbox {
 error-message {
     padding:          15px;
     border-radius:    0.7em;
-    background-color: #2B3339;
+    background-color: #292e42ff;
     text-color:       @text-color;
 }
 

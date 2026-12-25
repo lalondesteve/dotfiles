@@ -26,7 +26,7 @@ return {
       { "<leader>e", false },
       { "<leader>E", false },
       { "<leader>fe", false },
-      { "<leader>FE", false },
+      { "<leader>fE", false },
     },
   },
 }

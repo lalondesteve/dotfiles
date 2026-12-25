@@ -1,5 +1,5 @@
--- TokyoDawn: Zero-dependency colorscheme matching dotfiles/nvim/lua/plugins/colorscheme.lua
--- and dotfiles/starship.toml.
+-- TokyoDusk: Zero-dependency colorscheme matching dotfiles/nvim/lua/plugins/colorscheme.lua,
+-- dotfiles/starship.toml, and TokyoNight Dusk (Chrome elevated UI surfaces).
 
 vim.cmd("highlight clear")
 if vim.fn.exists("syntax_on") == 1 then
@@ -7,27 +7,31 @@ if vim.fn.exists("syntax_on") == 1 then
 end
 
 vim.o.background = "dark"
-vim.g.colors_name = "tokyodawn"
+vim.g.colors_name = "tokyodusk"
 
 local p = {
+  -- Base canvas (Neovim / Chrome Dusk)
   bg = "#1e1c2b",
   bg_dark = "#1b1e2d",
-  bg_float = "#181724",
-  bg_status = "#161522",
-  bg_highlight = "#29273d",
-  bg_visual = "#33304f",
+  -- Deep & elevated UI surfaces (aligned with Chrome TokyoNight Dusk)
+  bg_float = "#16161e",
+  bg_status = "#16161e",
+  bg_highlight = "#292e42",
+  bg_visual = "#343a55",
   bg_search = "#2e4675",
-  border = "#313552",
+  border = "#343a55",
 
+  -- Foregrounds
   fg = "#c0caf5",
   fg_dark = "#a9b1d6",
   fg_dim = "#737aa2",
   fg_gutter = "#464966",
   comment = "#5d6487",
 
+  -- Accents (Neovim priority + unified #0080ff blue & #ffb723 orange)
   cyan = "#00afff",
-  cyan_alt = "#009fff",
-  blue = "#7aa2f7",
+  blue = "#0080ff",
+  blue_soft = "#7aa2f7",
   green = "#40d69b",
   yellow = "#efef7f",
   magenta = "#eb75ce",
@@ -183,7 +187,7 @@ local groups = {
   ["@type"] = { link = "Type" },
   ["@type.builtin"] = { fg = p.cyan },
   ["@punctuation.bracket"] = { fg = p.fg_dark },
-  ["@punctuation.delimiter"] = { fg = p.cyan_alt },
+  ["@punctuation.delimiter"] = { fg = p.cyan },
   ["@tag"] = { fg = p.magenta },
   ["@tag.attribute"] = { fg = p.yellow },
   ["@markup.heading"] = { fg = p.cyan, bold = true },
@@ -262,7 +266,7 @@ end
 
 -- Terminal palette
 local term = {
-  [0] = p.bg_dark,
+  [0] = p.bg_status,
   [1] = p.red,
   [2] = p.green,
   [3] = p.yellow,
@@ -274,7 +278,7 @@ local term = {
   [9] = p.red,
   [10] = p.green,
   [11] = p.orange,
-  [12] = p.cyan_alt,
+  [12] = p.blue_soft,
   [13] = p.alert,
   [14] = p.cyan,
   [15] = p.fg,

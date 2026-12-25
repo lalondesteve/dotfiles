@@ -1,0 +1,23 @@
+# TokyoDusk — Neovim palette + Chrome TokyoNight Dusk elevated UI
+palette = 0=#16161e
+palette = 1=#db4b4b
+palette = 2=#40d69b
+palette = 3=#efef7f
+palette = 4=#0080ff
+palette = 5=#eb75ce
+palette = 6=#00afff
+palette = 7=#a9b1d6
+palette = 8=#464966
+palette = 9=#db4b4b
+palette = 10=#40d69b
+palette = 11=#ffb723
+palette = 12=#7aa2f7
+palette = 13=#cb62db
+palette = 14=#00afff
+palette = 15=#c0caf5
+background = #1e1c2b
+foreground = #c0caf5
+cursor-color = #c0caf5
+cursor-text = #1e1c2b
+selection-background = #343a55
+selection-foreground = #c0caf5

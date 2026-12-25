@@ -33,3 +33,6 @@ backups/
 !.env.example
 !.env.template
 
+# Tmux Plugin Manager installs (managed by TPM, not git)
+/tmux/plugins/
+

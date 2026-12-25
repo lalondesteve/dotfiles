@@ -8,17 +8,8 @@
 command -v pacman >/dev/null && spac() { sudo pacman -Syu --noconfirm "$@"; }
 command -v yay >/dev/null && syay() { yay -Syu --noconfirm "$@"; }
 
-# Use a compatible TERM when SSHing to remote devices that don't know xterm-ghostty
-# Skip override for Windows hosts which handle TERM differently
-ssh() {
-    local host="$1"
-    case "$host" in t1) command ssh "$@" ;;
-        *) TERM=xterm-256color command ssh "$@" ;;
-    esac
-}
-
 # send all __pycache__ folders to /tmp/pycache
-# (moved to ~/.zshenv so non-interactive shells get it too)/pycache
+# (moved to ~/.zshenv so non-interactive shells get it too)
 
 if [ -n "$ZSH_VERSION" ]; then
     eval "$(starship init zsh)"
@@ -27,7 +18,7 @@ elif [ -n "$BASH_VERSION" ]; then
 fi
 
 command -v go >/dev/null && export PATH="$(go env GOPATH)/bin:$PATH"
-command -v yarn >/dev/null && export PATH="$(yarn global bin):$PATH"
+[[ -d "$HOME/.yarn/bin" ]] && export PATH="$HOME/.yarn/bin:$PATH"
 
 alias cd..='cd ..'
 alias cd....='cd ../../..'
@@ -42,15 +33,26 @@ alias vl='NVIM_APPNAME=nvim-lite nvim'
 alias sv='sudo nvim'
 alias u="uv run"
 alias upg="uv lock --upgrade"
-src() { source "$HOME/.${SHELL##*/}rc"; }
+src() {
+    if [ -n "$ZSH_VERSION" ]; then
+        source "$HOME/.zshrc"
+    elif [ -n "$BASH_VERSION" ]; then
+        source "$HOME/.bashrc"
+    else
+        source "$HOME/.${SHELL##*/}rc"
+    fi
+}
 
 command -v delta >/dev/null && d() { delta -s --dark --hyperlinks "$@"; }
 
-command -v brew >/dev/null && {
-  NVM_PREFIX=$(brew --prefix nvm)
-  [[ -s "$NVM_PREFIX/nvm.sh" ]] && \. "$NVM_PREFIX/nvm.sh"
-  [[ -s "$NVM_PREFIX/etc/bash_completion.d/nvm" ]] && \. "$NVM_PREFIX/etc/bash_completion.d/nvm"
-}
+for _nvm_dir in /opt/homebrew/opt/nvm /usr/local/opt/nvm; do
+    if [[ -s "$_nvm_dir/nvm.sh" ]]; then
+        \. "$_nvm_dir/nvm.sh"
+        [[ -s "$_nvm_dir/etc/bash_completion.d/nvm" ]] && \. "$_nvm_dir/etc/bash_completion.d/nvm"
+        break
+    fi
+done
+unset _nvm_dir
 
 rmux() {
     ssh -t "$1" "tmux -u a || tmux -u new"

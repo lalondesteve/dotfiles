@@ -25,7 +25,7 @@
     "disable-scroll": true,
     "format": "{name}",
     "on-click": "activate",
-    "persistent_workspaces": {
+    "persistent-workspaces": {
       "1": [],
       "2": [],
       "3": [],
@@ -104,7 +104,7 @@
     "format": "Updates {}",
     "interval": 720,
     "exec": "i=$(checkupdates); echo $i|tr -dc '>' |wc -c ; echo $i | tr ' ' '\n' | xargs -L 4 | awk '{print $1;}' |tr '\n' '\r' ", // # of updates and tooltip details
-    "on-click-right": "i=$(checkupdates); echo $i|tr -dc '>' |wc -c ; echo $i | tr ' ' '\n' | xargs -L 4 | awk '{print $1;}' |tr '\n' '\r' ", // # of updates and tooltip details
+    "on-click-right": "pkill -RTMIN+8 waybar", // refresh updates module
     "exec-if": "exit 0", // always run; consider advanced run conditions
     "signal": 8
   },

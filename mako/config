@@ -31,23 +31,23 @@ max-visible=5
 layer=overlay
 anchor=top-right
 
-background-color=#1c1b2a
-text-color=#d9e0ee
-border-color=#0090ff
-progress-color=over #89b4fa
+background-color=#1e1c2b
+text-color=#c0caf5
+border-color=#0080ff
+progress-color=over #0080ff
 
 [urgency=low]
-border-color=#313244
+border-color=#343a55
 default-timeout=2000
 
 [urgency=normal]
-border-color=#313244
+border-color=#343a55
 default-timeout=5000
 
 [urgency=high]
-border-color=#f38ba8
-text-color=#f38ba8
-# default-timeout=0
+border-color=#db4b4b
+text-color=#db4b4b
+default-timeout=0
 
 [category=mpd]
 border-color=#0080ff

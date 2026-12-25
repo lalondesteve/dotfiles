@@ -1,9 +1,9 @@
--- nvim-lite: Fast, zero-bloat TokyoDawn Neovim for Raspberry Pi & lite machines.
+-- nvim-lite: Fast, zero-bloat TokyoDusk Neovim for Raspberry Pi & lite machines.
 -- Uses Neovim built-ins + a single pure-Lua repo (mini.nvim).
 
 require("lite.options")
 
-vim.cmd.colorscheme("tokyodawn")
+vim.cmd.colorscheme("tokyodusk")
 
 require("lite.keymaps")
 require("lite.statusline").setup()

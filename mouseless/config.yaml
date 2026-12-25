@@ -329,7 +329,7 @@ keymaps:
     show overlay: CommandLeft double tap
     subgrid nudge down:
     - D
-    - k
+    - j
     subgrid nudge left:
     - S
     - h
@@ -338,7 +338,7 @@ keymaps:
     - L
     subgrid nudge up:
     - E
-    - j
+    - k
     switch monitor left: ShiftLeft tap
     switch monitor right: ShiftRight tap
     toggle app enabled: null

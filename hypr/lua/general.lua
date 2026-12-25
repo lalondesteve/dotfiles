@@ -34,7 +34,7 @@ hl.config({
         border_size = 2,
         col = {
             active_border = "rgba(0080ffff)",
-            inactive_border = "rgba(0070ff55)",
+            inactive_border = "rgba(0080ff55)",
         },
         resize_on_border = false,
         allow_tearing = false,

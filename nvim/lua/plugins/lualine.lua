@@ -2,8 +2,8 @@ return {
   "nvim-lualine/lualine.nvim",
   opts = {
     options = {
-      component_separators = { "" },
-      section_separators = { "" },
+      component_separators = { left = "", right = "" },
+      section_separators = { left = "", right = "" },
       disabled_filetypes = { statusline = { "dashboard", "alpha", "ministarter", "snacks_dashboard", "minifiles" } },
     },
     sections = {

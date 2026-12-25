@@ -56,7 +56,6 @@ map("n", "<leader>w=", "<C-w>=", { desc = "Equalize Windows" })
 
 -- Terminal
 map({ "n", "v" }, "<leader>t", "<cmd>term<cr>i", { desc = "Open Terminal" })
-map({ "n", "v" }, "<leader>te", "<cmd>term<cr>i", { desc = "Open Terminal" })
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit Terminal Mode" })
 
 -- Lua eval (teej_dev style from main config)

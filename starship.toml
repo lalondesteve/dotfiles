@@ -12,7 +12,7 @@ $line_break\
 $python\
 $character"""
 
-palette = 'tokyodawn'
+palette = 'tokyodusk'
 
 [directory]
 style = "green"
@@ -66,11 +66,12 @@ format = '(\([$virtualenv]($style)\) )'
 style = 'orange'
 
 
-[palettes.tokyodawn]
-cyan = '#009fff'
+[palettes.tokyodusk]
+blue = '#0080ff'
+cyan = '#00afff'
 yellow = '#efef7f'
 green = '#40d69b'
 magenta = '#eb75ce'
 orange = '#ffb723'
 red = "#db4b4b"
-alert = "#cb62bd"
+alert = "#cb62db"

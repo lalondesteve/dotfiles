@@ -23,6 +23,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    match = { title = "^.*(Disney+|YouTube).*$" },
+    match = { title = "^.*(Disney\\+|YouTube).*$" },
     opaque = true,
 })

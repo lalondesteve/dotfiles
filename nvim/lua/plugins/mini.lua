@@ -6,10 +6,14 @@ return {
       "nvim-mini/mini.snippets",
       version = false,
       opts = function(_, opts)
-        table.insert(opts.snippets, {
-          require("mini.snippets").gen_loader.from_lang(opts),
-          require("mini.snippets").gen_loader.from_file(vim.fn.stdpath("config") .. "/lua/snippets/go.json", nil),
-        })
+        local gen_loader = require("mini.snippets").gen_loader
+        local go_loader = gen_loader.from_file(vim.fn.stdpath("config") .. "/lua/snippets/go.json")
+        opts.snippets = opts.snippets or {}
+        table.insert(opts.snippets, function(context)
+          if context.lang == "go" then
+            return go_loader(context)
+          end
+        end)
       end,
     },
     {
